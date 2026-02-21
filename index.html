@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pot de fleur interactif</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #e0f7fa;
+      font-family: Arial, sans-serif;
+      flex-direction: column;
+    }
+
+    /* Pot de fleur */
+    .pot {
+      width: 60px;
+      height: 80px;
+      background-color: #8b4513;
+      border-radius: 5px 5px 10px 10px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .pot:hover {
+      transform: scale(1.1);
+    }
+
+    /* Fleur */
+    .flower {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+    }
+
+    .petal {
+      width: 20px;
+      height: 20px;
+      background-color: #ff69b4;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .petal:nth-child(1) { top: 0; left: -10px; }
+    .petal:nth-child(2) { top: 0; left: 10px; }
+    .petal:nth-child(3) { top: -10px; left: 0; }
+    .petal:nth-child(4) { top: 10px; left: 0; }
+
+    /* Tige */
+    .stem {
+      width: 4px;
+      height: 30px;
+      background-color: green;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: -1;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 24px;
+      color: #e60000;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pot" id="pot">
+    <div class="stem"></div>
+    <div class="flower">
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+    </div>
+  </div>
+
+  <div id="message">I love you 🌸</div>
+
+  <script>
+    const pot = document.getElementById('pot');
+    const message = document.getElementById('message');
+
+    pot.addEventListener('click', () => {
+      message.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
